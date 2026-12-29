@@ -135,7 +135,7 @@ Cupbox 将安全规则纳入工具设计：
 
 **让 AI 具备执行能力，但不意味着让 AI 获得无限制的执行权限。**
 
-### 03. 轻量依赖，尽量使用系统能力
+### 03. 复用系统能力，按需使用依赖
 
 Cupbox 尽量复用操作系统已有的能力，减少额外依赖和部署负担。
 
@@ -143,7 +143,7 @@ Cupbox 尽量复用操作系统已有的能力，减少额外依赖和部署负�
 - 压缩包：系统 `tar`。
 - 剪贴板与截屏：使用平台对应的原生能力。
 - 运行环境：Node.js 18.17 或更高版本。
-- 运行时依赖：项目设计目标为仅两个运行时依赖。
+- 运行时依赖：以 [`package.json`](./package.json) 的 `dependencies` 为准，包含 MCP、办公文档、图片处理等功能所需的库。
 
 具体能力仍取决于操作系统、相关系统组件和可选工具是否可用。
 
@@ -271,7 +271,7 @@ AI 不再每次从零开始：Cupbox 在本机维护三层记忆，超长对话�
 - **桌面入口**：对话页右上角「上下文」按钮打开洞察面板（成分条 + 占用趋势 + 事件流）；窗口默认 128k，可用环境变量 `CUPBOX_CONTEXT_WINDOW` 调整。
 - 估算为启发式（≈），非精确 tokenizer 计数，仅作占用参考。
 
-所有 CLI 命令均支持 `--json`，便于脚本、自动化流程和其他程序消费结构化输出。
+支持 `--json` 结构化输出的 CLI 命令包括 `hash`、`time`、`search`、`rename`、`organize`、`context`、`obfuscate`、`ocr`、`proc list`、`ai config`、`ai ask`、`ai agent`、`update`、`freemodel list`、`freemodel chat` 和 `freemodel probe`。其他命令按各自格式输出；例如 `csv --to json` 用于数据转换，并不是 `--json` 输出选项。
 
 ---
 
@@ -347,7 +347,7 @@ cupbox organize ~/Downloads --mode category --dry-run
 cupbox organize ~/Downloads --mode category
 ```
 
-支持的模式和规则以 `cupbox organize --help` 为准。
+支持的模式和规则以 `cupbox help` 中的 `organize` 条目为准。
 
 ### 2. 批量重命名
 
@@ -414,7 +414,7 @@ cupbox ocr ./截图.png --lang zh-Hans
 先查看完整参数：
 
 ```bash
-cupbox zip --help
+cupbox help
 ```
 
 创建、解压和查看清单时，建议特别留意目标目录以及压缩包中包含的路径。
@@ -422,7 +422,7 @@ cupbox zip --help
 ### 9. 受保护的命令执行
 
 ```bash
-cupbox run --help
+cupbox help
 ```
 
 Cupbox 为命令执行提供白名单、超时和输出截断机制。具体允许的命令取决于项目中的白名单配置。
@@ -434,7 +434,7 @@ Cupbox 为命令执行提供白名单、超时和输出截断机制。具体允�
 查看支持的进程操作：
 
 ```bash
-cupbox proc --help
+cupbox help
 ```
 
 结束进程时，需要提供 PID 和预期进程名：
