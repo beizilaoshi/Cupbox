@@ -1,6 +1,6 @@
 # 素材与形象许可 / Assets & Character License
 
-本文件是 [LICENSE](./LICENSE) 声明的展开说明。**MIT 许可证仅覆盖本仓库的源代码与文档；下列资源不在 MIT 范围内，全部权利由项目团队保留。**
+本文件是 [LICENSE](../LICENSE) 声明的展开说明。**MIT 许可证仅覆盖本仓库的源代码与文档；下列资源不在 MIT 范围内，全部权利由项目团队保留。**
 
 ## 不在 MIT 范围内 / Not Covered by MIT
 
@@ -28,5 +28,5 @@
 
 ---
 
-> 英文完整条款见 [LICENSE](./LICENSE) 的 "Assets & Character License" 部分。
-> The full English terms are in the "Assets & Character License" section of [LICENSE](./LICENSE).
+> 英文完整条款见 [LICENSE](../LICENSE) 的 "Assets & Character License" 部分。
+> The full English terms are in the "Assets & Character License" section of [LICENSE](../LICENSE).
