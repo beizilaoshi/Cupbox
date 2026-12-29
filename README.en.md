@@ -135,7 +135,7 @@ Cupbox incorporates safeguards into its design:
 
 **Giving AI the ability to act does not mean giving it unrestricted authority.**
 
-### 03. Lightweight dependencies
+### 03. Reuse system capabilities where possible
 
 Cupbox aims to reuse existing operating-system capabilities instead of adding unnecessary dependencies.
 
@@ -143,7 +143,7 @@ Cupbox aims to reuse existing operating-system capabilities instead of adding un
 - Archive operations: System `tar`, where supported by the implementation.
 - Clipboard and screenshots: Platform-specific native capabilities.
 - Runtime: Node.js 18.17 or later.
-- Runtime dependencies: Designed to require only two direct runtime dependencies.
+- Runtime dependencies: See `dependencies` in [`package.json`](./package.json) for the current runtime libraries, including those for MCP, office documents, and image processing.
 
 Actual availability depends on the operating system, installed components, and permissions.
 
@@ -271,7 +271,7 @@ Long conversations make it hard to know how much room is left. Cupbox turns cont
 - **Desktop entry**: the "Context" button at the top right of the chat opens the insight panel (composition bar + trend + event feed). The default window is 128k, adjustable via `CUPBOX_CONTEXT_WINDOW`.
 - Estimates are heuristic (≈), not exact tokenizer counts, and are meant as a rough occupancy reference.
 
-All CLI commands support `--json`, making their output easier to consume in scripts, automation pipelines, and other programs.
+The CLI commands that support `--json` structured output include `hash`, `time`, `search`, `rename`, `organize`, `context`, `obfuscate`, `ocr`, `proc list`, `ai config`, `ai ask`, `ai agent`, `update`, `freemodel list`, `freemodel chat`, and `freemodel probe`. Other commands have command-specific output; for example, `csv --to json` converts data rather than enabling a `--json` output option.
 
 ---
 
@@ -412,7 +412,7 @@ Use `cupbox zip` to create archives, extract files, and inspect archive contents
 To see the supported operations and parameters:
 
 ```bash
-cupbox zip --help
+cupbox help
 ```
 
 When extracting archives, review the destination directory and archive paths carefully.
@@ -420,7 +420,7 @@ When extracting archives, review the destination directory and archive paths car
 ### 9. Execute protected commands
 
 ```bash
-cupbox run --help
+cupbox help
 ```
 
 Cupbox provides command allowlisting, timeouts, and output truncation for supported command execution.
@@ -432,7 +432,7 @@ The commands that can run depend on the project's allowlist configuration. Cupbo
 Check the available process-management options:
 
 ```bash
-cupbox proc --help
+cupbox help
 ```
 
 To terminate a process, provide both its PID and expected process name:
